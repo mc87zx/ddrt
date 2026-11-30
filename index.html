@@ -1,636 +1,842 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d1b">
-<title>A Quiet Moment on the Couch Takes an Emotional Turn!
-What's Happening Between Them</title>
+<html lang="{{ str_replace('_', '-', app()-&gt;getLocale()) }}" style="height: 100%;" class="fa-events-icons-ready"><head><style class="vjs-styles-defaults">
+      .video-js {
+        width: 300px;
+        height: 150px;
+      }
 
-<style>
-:root {
-  --bg: #080d1b;
-  --orange: #ff6b35;
-  --yellow: #ffd166;
-  --cyan: #42e8ff;
-  --muted: #a9b5cc;
-}
+      .vjs-fluid {
+        padding-top: 56.25%
+      }
+    </style><style class="vjs-styles-dimensions">
+      .play-video-dimensions {
+        width: 600px;
+        height: 315px;
+      }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+      .play-video-dimensions.vjs-fluid {
+        padding-top: 56.25%;
+      }
+    </style><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  color: #fff;
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  background:
-    radial-gradient(ellipse at 0 0, #422218 0, transparent 35%),
-    radial-gradient(ellipse at 100% 25%, #122c50 0, transparent 35%),
-    var(--bg);
-}
-
-.page {
-  max-width: 520px;
-  width: 100%;
-  min-height: 100vh;
-  margin: auto;
-  padding-bottom: 30px;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 22px 16px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 21px;
-  font-weight: 950;
-  letter-spacing: -.7px;
-}
-
-.logo-icon {
-  display: grid;
-  place-items: center;
-  width: 39px;
-  height: 39px;
-  flex-shrink: 0;
-  border-radius: 13px;
-  color: #fff;
-  background: linear-gradient(140deg, var(--red), #ffb347);
-  box-shadow: 0 0 25px #fff;
-}
-
-.logo span {
-  color: var(--yellow);
-}
-
-.header-badge {
-  padding: 7px 10px;
-  border: 1px solid #ffd1664d;
-  border-radius: 20px;
-  background: #ffd16610;
-  color: var(--yellow);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-.hero {
-  padding: 10px 18px 20px;
-}
-
-.hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 12px;
-  color: var(--yellow);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.hero-label span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 12px var(--orange);
-}
-
-.hero h1 {
-  font-size: clamp(28px, 7vw, 37px);
-  font-weight: 950;
-  line-height: 1.12;
-  letter-spacing: -1px;
-}
-
-.hero h1 span {
-  display: block;
-  margin-top: 5px;
-  color: var(--orange);
-}
-
-.hero p {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-/* ADVERTISEMENT */
-
-.video-native-ad {
-  margin: 12px 14px 16px;
-  padding: 12px;
-  overflow: hidden;
-  border: 1px solid #ffd16624;
-  border-radius: 17px;
-  background: linear-gradient(140deg, #172036, #101626);
-  box-shadow: 0 10px 28px #00000024;
-}
-
-.ads-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  margin-bottom: 10px;
-  color: #9ba8c0;
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.ads-label::before,
-.ads-label::after {
-  content: "";
-  width: 32px;
-  height: 1px;
-  background: #ffd16670;
-}
-
-.native-slot {
-  width: 100%;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* TRENDING */
-
-.trending {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 14px 17px;
-  padding: 14px;
-  border: 1px solid #ff9a4933;
-  border-radius: 16px;
-  background: linear-gradient(110deg, #ff6b351b, #ffd16608, #42e8ff09);
-}
-
-.trending-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  border-radius: 13px;
-  background: #ff6b3522;
-  font-size: 21px;
-}
-
-.trending-title {
-  margin-bottom: 4px;
-  color: var(--yellow);
-  font-size: 11px;
-  font-weight: 950;
-  letter-spacing: 1px;
-}
-
-.trending-text {
-  color: #c1cbe0;
-  font-size: 11px;
-  line-height: 1.55;
-}
-
-/* VIDEO */
-
-.video-card {
-  margin: 0 14px;
-  overflow: hidden;
-  border: 1px solid #ffb34736;
-  border-radius: 23px;
-  background: linear-gradient(155deg, #17233a, #0c1424 75%);
-  box-shadow: 0 20px 55px #00000045, 0 0 30px #ff6b350a;
-}
-
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 15px;
-}
-
-.card-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.card-title span {
-  color: var(--yellow);
-}
-
-.quality {
-  padding: 5px 8px;
-  border: 1px solid #42e8ff3d;
-  border-radius: 6px;
-  background: #42e8ff0d;
-  color: var(--cyan);
-  font-size: 9px;
-  font-weight: 900;
-}
-
-.photo-box {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  min-height: 230px;
-  overflow: hidden;
-  background: #080d1b;
-}
-
-#videoPoster {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 72vh;
-  object-fit: contain;
-  background: #080d1b;
-  visibility: hidden;
-  transition: transform .4s ease, filter .4s ease;
-}
-
-.photo-box:hover #videoPoster {
-  transform: scale(1.02);
-  filter: saturate(1.08);
-}
-
-/* LOADING */
-
-.photo-loading {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 15px;
-  background: radial-gradient(circle at center, #26324d, #080d1b 75%);
-  transition: opacity .35s ease, visibility .35s ease;
-}
-
-.photo-loading.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.spinner {
-  width: 54px;
-  height: 54px;
-  border: 4px solid #ffffff15;
-  border-top-color: var(--orange);
-  border-right-color: var(--yellow);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-  box-shadow: 0 0 24px #ff6b352b;
-}
-
-.loading-text {
-  color: #fff;
-  font-size: 10px;
-  font-weight: 950;
-  letter-spacing: 3px;
-}
-
-.loading-sub {
-  color: #a9b5cc;
-  font-size: 10px;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* PLAY BUTTON */
-
-.play-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  background: linear-gradient(
-    180deg,
-    #080d1b05,
-    #080d1b08 45%,
-    #080d1b75
-  );
-}
-
-.play-button {
-  display: grid;
-  place-items: center;
-  width: 82px;
-  height: 82px;
-  padding-left: 5px;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  color: white;
-  font-size: 29px;
-  background: linear-gradient(140deg, #ff6b35, #ffb347 65%, #ffd166);
-  box-shadow: 0 0 0 8px #ffffff20, 0 0 38px #ff6b3590;
-  animation: playPulse 1.8s ease-in-out infinite;
-  transition: transform .2s ease;
-}
-
-.play-overlay:hover .play-button {
-  transform: scale(1.1);
-}
-
-@keyframes playPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 7px #ffffff18, 0 0 25px #ff6b3570;
-  }
-
-  50% {
-    box-shadow: 0 0 0 14px #ffffff08, 0 0 43px #ffd16680;
-  }
-}
-
-/* DESCRIPTION */
-
-.content {
-  padding: 19px 16px;
-}
-
-.content h2 {
-  margin-bottom: 9px;
-  font-size: 21px;
-  font-weight: 950;
-  line-height: 1.3;
-}
-
-.content p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.75;
-}
-
-.footer {
-  padding: 23px 14px 5px;
-  color: #7786a3;
-  text-align: center;
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-@media (max-width: 360px) {
-  .logo {
-    gap: 7px;
-    font-size: 18px;
-  }
-
-  .logo-icon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .header-badge {
-    padding: 6px 7px;
-    font-size: 8px;
-  }
-
-  .play-button {
-    width: 70px;
-    height: 70px;
-    font-size: 24px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+      <title itemprop="name">Watch The Hunger Games: Sunrise on the Reaping (2026) Full Movie Online Free | Stream Free Movies &amp; TV Shows</title>
+      <meta name="description" content="Watch The Hunger Games: Sunrise On The Reaping (2026) : Full Movie Online Free Return To The World Of Panem 24 Years Before Katniss Everdeen...">
+      <meta name="keywords" content="full movie, full episode">
+      <meta name="apple-mobile-web-app-status-bar-style" content="black">
+      <meta name="author" content="admin">
+      <link rel="profile" href="https://gmpg.org/xfn/11">
+      <meta property="og:locale" content="en_US">
+      <meta property="og:title" content="Watch The Hunger Games: Sunrise on the Reaping (2026) Full Movie Online Free | Stream Free Movies &amp; TV Shows">
+      <meta property="og:description" content="Watch The Hunger Games: Sunrise On The Reaping (2026) : Full Movie Online Free Return To The World Of Panem 24 Years Before Katniss Everdeen...">
+      <meta property="og:type" content="website">
+      <meta property="og:author" content="Admin">
+      <meta property="og:site_name" content="Browse and Watch all your favorite online movies &amp; series for free!">
+      <meta property="og:url" content="https://srv1.sixstream.online/movie/1300968/the-hunger-games-sunrise-on-the-reaping">
+            <meta property="og:image" content="https://image.tmdb.org/t/p/original/3JCU7NkZeljHmEVgGGhfWouuewP.jpg">
+            <link rel="shortcut icon" href="https://srv1.sixstream.online/assets/images/favicon.gif">
+    <script src="https://use.fontawesome.com/3db27005e3.js"></script><link href="https://use.fontawesome.com/3db27005e3.css" media="all" rel="stylesheet">
+    <link href="https://use.fontawesome.com/3db27005e3.css" media="all" rel="stylesheet">
+    <link rel="stylesheet" href="https://srv1.sixstream.online/themes/g-stream/css/v1.css">
+    <script src="https://srv1.sixstream.online/themes/g-stream/js/js.js"></script>
+	<meta name="theme-color" content="#111111">
+      <script type="text/javascript">
+         //<![CDATA[
+         shortcut={all_shortcuts:{},add:function(a,b,c){var d={type:"keydown",propagate:!1,disable_in_input:!1,target:document,keycode:!1};if(c)for(var e in d)"undefined"==typeof c[e]&&(c[e]=d[e]);else c=d;d=c.target,"string"==typeof c.target&&(d=document.getElementById(c.target)),a=a.toLowerCase(),e=function(d){d=d||window.event;if(c.disable_in_input){var e;d.target?e=d.target:d.srcElement&&(e=d.srcElement),3==e.nodeType&&(e=e.parentNode);if("INPUT"==e.tagName||"TEXTAREA"==e.tagName)return}d.keyCode?code=d.keyCode:d.which&&(code=d.which),e=String.fromCharCode(code).toLowerCase(),188==code&&(e=","),190==code&&(e=".");var f=a.split("+"),g=0,h={"`":"~",1:"!",2:"@",3:"#",4:"$",5:"%",6:"^",7:"&",8:"*",9:"(",0:")","-":"_","=":"+",";":":","'":'"',",":"<",".":">","/":"?","\\":"|"},i={esc:27,escape:27,tab:9,space:32,"return":13,enter:13,backspace:8,scrolllock:145,scroll_lock:145,scroll:145,capslock:20,caps_lock:20,caps:20,numlock:144,num_lock:144,num:144,pause:19,"break":19,insert:45,home:36,"delete":46,end:35,pageup:33,page_up:33,pu:33,pagedown:34,page_down:34,pd:34,left:37,up:38,right:39,down:40,f1:112,f2:113,f3:114,f4:115,f5:116,f6:117,f7:118,f8:119,f9:120,f10:121,f11:122,f12:123},j=!1,l=!1,m=!1,n=!1,o=!1,p=!1,q=!1,r=!1;d.ctrlKey&&(n=!0),d.shiftKey&&(l=!0),d.altKey&&(p=!0),d.metaKey&&(r=!0);for(var s=0;k=f[s],s<f.length;s++)"ctrl"==k||"control"==k?(g++,m=!0):"shift"==k?(g++,j=!0):"alt"==k?(g++,o=!0):"meta"==k?(g++,q=!0):1<k.length?i[k]==code&&g++:c.keycode?c.keycode==code&&g++:e==k?g++:h[e]&&d.shiftKey&&(e=h[e],e==k&&g++);if(g==f.length&&n==m&&l==j&&p==o&&r==q&&(b(d),!c.propagate))return d.cancelBubble=!0,d.returnValue=!1,d.stopPropagation&&(d.stopPropagation(),d.preventDefault()),!1},this.all_shortcuts[a]={callback:e,target:d,event:c.type},d.addEventListener?d.addEventListener(c.type,e,!1):d.attachEvent?d.attachEvent("on"+c.type,e):d["on"+c.type]=e},remove:function(a){var a=a.toLowerCase(),b=this.all_shortcuts[a];delete this.all_shortcuts[a];if(b){var a=b.event,c=b.target,b=b.callback;c.detachEvent?c.detachEvent("on"+a,b):c.removeEventListener?c.removeEventListener(a,b,!1):c["on"+a]=!1}}},shortcut.add("Ctrl+U",function(){top.location.href="/ops.php"});
+         //]]>
+      </script>
+<style type="text/css">
+<!--
+a.gflag {vertical-align:middle;font-size:24px;padding:1px 0;background-repeat:no-repeat;background-image:url(//gtranslate.net/flags/24.png);}
+a.gflag img {border:0;}
+a.gflag:hover {background-image:url(//gtranslate.net/flags/24a.png);}
+#goog-gt-tt {display:none !important;}
+.goog-te-banner-frame {display:none !important;}
+.goog-te-menu-value:hover {text-decoration:none !important;}
+body {top:0 !important;}
+#google_translate_element2 {display:none!important;}
+-->
 </style>
-</head>
+<script type="text/javascript">
+function googleTranslateElementInit2() {new google.translate.TranslateElement({pageLanguage: 'en',autoDisplay: false}, 'google_translate_element2');}
+</script><script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit2"></script><link type="text/css" rel="stylesheet" charset="UTF-8" href="https://www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AkAAYA/d=0/rs=AN8SPfr0mUsJ9Pn8V8rlSeETnQIjm7s43A/m=el_main_css"><script type="text/javascript" charset="UTF-8" src="https://translate.googleapis.com/_/translate_http/_/js/k=translate_http.tr.id.QeOF1T1UX18.O/am=AkAAYA/d=1/ed=1/rs=AN8SPfoOnM9Frb2bDNrwJQ9sK0kOEnHa4w/m=el_main"></script>
 
-<body>
 
-<div class="page">
-
-  <header class="header">
-    <div class="logo">
-      <div class="logo-icon" aria-hidden="true">▶</div>
-      <div>VIRALCLIPS<span>DAILY</span></div>
-    </div>
-
-    <div class="header-badge">VIDEO HUB</div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-label">
-      <span></span>
-      YOUR DAILY VIDEO SPOT
-    </div>
-
-    <h1>
-      Discover What's
-      <span>Hot Right Now.</span>
-    </h1>
-
-    <p>
-      Explore featured content and continue watching with one tap.
-    </p>
-  </section>
-
-  <div class="video-native-ad">
-    <div class="ads-label">ADVERTISEMENT</div>
-    <div class="native-slot">
-      <script async="async" data-cfasync="false" src="https://biomanos.org/21/5909e058387b1749526547e64b5dd774"></script>
-<div id="container-5909e058387b1749526547e64b5dd774"></div>
-    </div>
-  </div>
-
-  <section class="trending">
-    <div class="trending-icon">🔥</div>
-    <div>
-      <div class="trending-title">TRENDING NOW</div>
-      <div class="trending-text">
-        Check out the featured preview and continue to the next page.
-      </div>
-    </div>
-  </section>
-
-  <article class="video-card">
-
-    <div class="card-top">
-      <div class="card-title">
-        <span>✦</span> Featured Video
-      </div>
-      <div class="quality">HD PREVIEW</div>
-    </div>
-
-    <div class="photo-box">
-
-      <div class="photo-loading" id="photoLoading">
-        <div class="spinner"></div>
-        <div class="loading-text">LOADING PREVIEW</div>
-        <div class="loading-sub">
-          Preparing your content...
+<script type="text/javascript">
+/* <![CDATA[ */
+eval(function(p,a,c,k,e,r){e=function(c){return(c<a?'':e(parseInt(c/a)))+((c=c%a)>35?String.fromCharCode(c+29):c.toString(36))};if(!''.replace(/^/,String)){while(c--)r[e(c)]=k[c]||e(c);k=[function(e){return r[e]}];e=function(){return'\\w+'};c=1};while(c--)if(k[c])p=p.replace(new RegExp('\\b'+e(c)+'\\b','g'),k[c]);return p}('6 7(a,b){n{4(2.9){3 c=2.9("o");c.p(b,f,f);a.q(c)}g{3 c=2.r();a.s(\'t\'+b,c)}}u(e){}}6 h(a){4(a.8)a=a.8;4(a==\'\')v;3 b=a.w(\'|\')[1];3 c;3 d=2.x(\'y\');z(3 i=0;i<d.5;i++)4(d[i].A==\'B-C-D\')c=d[i];4(2.j(\'k\')==E||2.j(\'k\').l.5==0||c.5==0||c.l.5==0){F(6(){h(a)},G)}g{c.8=b;7(c,\'m\');7(c,\'m\')}}',43,43,'||document|var|if|length|function|GTranslateFireEvent|value|createEvent||||||true|else|doGTranslate||getElementById|google_translate_element2|innerHTML|change|try|HTMLEvents|initEvent|dispatchEvent|createEventObject|fireEvent|on|catch|return|split|getElementsByTagName|select|for|className|goog|te|combo|null|setTimeout|500'.split('|'),0,{}))
+/* ]]> */
+</script>
+<script type="text/javascript" async="" src="https://s10.histats.com/js15_as.js"></script></head>
+<body style="position: relative; min-height: 100%; top: 0px;">
+    <div class="sign-in-overlay"></div>
+    <div class="signin js-signin-form">
+        <div class="signin_close">
+            <i class="fa fa-close" aria-hidden="true"></i>
         </div>
-      </div>
-      <img
-      id="videoPoster"
-      alt="Featured video preview"
-      fetchpriority="high"
-      >
+        <div class="signin_holder">
 
-      <a
-        class="play-overlay"
-        href="https://apiguinee.org/4/8c5fcf1fe5463d64c40961ee4908191c"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Open the next page"
-      >
-        <span class="play-button" aria-hidden="true">▶</span>
-      </a>
+            <form id="signinfrom">
+                <div class="h3">Sign In</div>
+                <div class="form-group">
+                    <label for="signInEmail">Email</label>
+                    <input type="email" class="form-control bg-dark border-dark text-secondary" id="signInEmail" aria-describedby="emailHelp" placeholder="Enter email">
+                    <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+                </div>
+                <div class="form-group">
+                    <label for="signPassword">Password</label>
+                    <input type="password" class="form-control bg-dark border-dark text-secondary" id="signPassword" placeholder="Password">
+                </div>
+                <div class="form-group">
+                    <label id="forgotpass" class="form-check-label small text-muted cursor text-hover-theme" for="exampleCheck1">Forgot Password?</label>
+                </div>
 
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-light loading_signIn text-center mb-3 d-none" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="text-danger sign-in-form-alert mb-3" role="alert"></div>
+
+                <button type="submit" class="btn btn-outline-theme btn-block sign-in-submit">Sign In</button>
+                <div class="divider divider--small"></div>
+                <div class="text-center">
+                    <p class="text-small mb-3">Or</p>
+                    <a href="/request" class="btn btn-theme btn-block" type="button">Create Free Account</a>
+                </div>
+            </form>
+
+            <form id="resetpassform">
+                <div class="h3">Reset Password</div>
+                <p class="text-muted">Enter your email address and we'll send you a link to reset your password.</p>
+                <div class="form-group">
+                    <label for="resetEmail">Email</label>
+                    <input type="email" class="form-control bg-dark border-dark text-secondary" id="resetEmail" aria-describedby="emailHelp" placeholder="Enter email">
+                </div>
+
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-light loading_signIn text-center mb-3 d-none" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="text-danger sign-in-form-alert mb-3" role="alert"></div>
+
+                <button type="submit" class="btn btn-outline-theme btn-block mb-3">Reset Password</button>
+                <div id="backToSignIn" class="text-center cursor">Back to Sign In</div>
+            </form>
+
+        </div>
     </div>
-
-    <div class="video-native-ad">
-      <div class="ads-label">ADVERTISEMENT</div>
-      <div class="native-slot">
-        <script async="async" data-cfasync="false" src="https://biomanos.org/21/5909e058387b1749526547e64b5dd774"></script>
-<div id="container-5909e058387b1749526547e64b5dd774"></div>
-      </div>
+    <div class="modal fade" id="modalLang" tabindex="-1" role="dialog" aria-labelledby="modalLangLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="background-color:rgba(0, 0, 0, .5)">
+            <div class="modal-header">
+                <dib class="h5 modal-title text-dark" id="modalLangLabel" style="color: #fff!important;">Choose your language:</dib>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <p class="text-center" style="color: #fff!important;">Choose your by flag:</p>
+                <a href="#" onclick="doGTranslate('en|af');return false;" title="Afrikaans" class="gflag nturl" style="background-position:-300px -500px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Afrikaans"></a><a href="#" onclick="doGTranslate('en|sq');return false;" title="Albanian" class="gflag nturl" style="background-position:-300px -400px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Albanian"></a><a href="#" onclick="doGTranslate('en|ar');return false;" title="Arabic" class="gflag nturl" style="background-position:-100px -0px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Arabic"></a><a href="#" onclick="doGTranslate('en|hy');return false;" title="Armenian" class="gflag nturl" style="background-position:-400px -600px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Armenian"></a><a href="#" onclick="doGTranslate('en|az');return false;" title="Azerbaijani" class="gflag nturl" style="background-position:-500px -600px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Azerbaijani"></a><a href="#" onclick="doGTranslate('en|eu');return false;" title="Basque" class="gflag nturl" style="background-position:-600px -600px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Basque"></a><a href="#" onclick="doGTranslate('en|be');return false;" title="Belarusian" class="gflag nturl" style="background-position:-0px -600px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Belarusian"></a><a href="#" onclick="doGTranslate('en|bg');return false;" title="Bulgarian" class="gflag nturl" style="background-position:-200px -0px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Bulgarian"></a><a href="#" onclick="doGTranslate('en|ca');return false;" title="Catalan" class="gflag nturl" style="background-position:-0px -300px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Catalan"></a><a href="#" onclick="doGTranslate('en|zh-CN');return false;" title="Chinese (Simplified)" class="gflag nturl" style="background-position:-300px -0px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Chinese (Simplified)"></a><a href="#" onclick="doGTranslate('en|zh-TW');return false;" title="Chinese (Traditional)" class="gflag nturl" style="background-position:-400px -0px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Chinese (Traditional)"></a><a href="#" onclick="doGTranslate('en|hr');return false;" title="Croatian" class="gflag nturl" style="background-position:-500px -0px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Croatian"></a><a href="#" onclick="doGTranslate('en|cs');return false;" title="Czech" class="gflag nturl" style="background-position:-600px -0px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Czech"></a><a href="#" onclick="doGTranslate('en|da');return false;" title="Danish" class="gflag nturl" style="background-position:-700px -0px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Danish"></a><a href="#" onclick="doGTranslate('en|nl');return false;" title="Dutch" class="gflag nturl" style="background-position:-0px -100px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Dutch"></a><a href="#" onclick="doGTranslate('en|en');return false;" title="English" class="gflag nturl" style="background-position:-0px -0px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="English"></a><a href="#" onclick="doGTranslate('en|et');return false;" title="Estonian" class="gflag nturl" style="background-position:-400px -400px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Estonian"></a><a href="#" onclick="doGTranslate('en|tl');return false;" title="Filipino" class="gflag nturl" style="background-position:-100px -300px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Filipino"></a><a href="#" onclick="doGTranslate('en|fi');return false;" title="Finnish" class="gflag nturl" style="background-position:-100px -100px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Finnish"></a><a href="#" onclick="doGTranslate('en|fr');return false;" title="French" class="gflag nturl" style="background-position:-200px -100px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="French"></a><a href="#" onclick="doGTranslate('en|gl');return false;" title="Galician" class="gflag nturl" style="background-position:-500px -400px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Galician"></a><a href="#" onclick="doGTranslate('en|ka');return false;" title="Georgian" class="gflag nturl" style="background-position:-700px -600px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Georgian"></a><a href="#" onclick="doGTranslate('en|de');return false;" title="German" class="gflag nturl" style="background-position:-300px -100px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="German"></a><a href="#" onclick="doGTranslate('en|el');return false;" title="Greek" class="gflag nturl" style="background-position:-400px -100px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Greek"></a><a href="#" onclick="doGTranslate('en|ht');return false;" title="Haitian Creole" class="gflag nturl" style="background-position:-0px -700px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Haitian Creole"></a><a href="#" onclick="doGTranslate('en|iw');return false;" title="Hebrew" class="gflag nturl" style="background-position:-200px -300px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Hebrew"></a><a href="#" onclick="doGTranslate('en|hi');return false;" title="Hindi" class="gflag nturl" style="background-position:-500px -100px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Hindi"></a><a href="#" onclick="doGTranslate('en|hu');return false;" title="Hungarian" class="gflag nturl" style="background-position:-600px -400px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Hungarian"></a><a href="#" onclick="doGTranslate('en|is');return false;" title="Icelandic" class="gflag nturl" style="background-position:-100px -600px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Icelandic"></a><a href="#" onclick="doGTranslate('en|id');return false;" title="Indonesian" class="gflag nturl" style="background-position:-300px -300px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Indonesian"></a><a href="#" onclick="doGTranslate('en|ga');return false;" title="Irish" class="gflag nturl" style="background-position:-600px -500px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Irish"></a><a href="#" onclick="doGTranslate('en|it');return false;" title="Italian" class="gflag nturl" style="background-position:-600px -100px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Italian"></a><a href="#" onclick="doGTranslate('en|ja');return false;" title="Japanese" class="gflag nturl" style="background-position:-700px -100px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Japanese"></a><a href="#" onclick="doGTranslate('en|ko');return false;" title="Korean" class="gflag nturl" style="background-position:-0px -200px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Korean"></a><a href="#" onclick="doGTranslate('en|lv');return false;" title="Latvian" class="gflag nturl" style="background-position:-400px -300px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Latvian"></a><a href="#" onclick="doGTranslate('en|lt');return false;" title="Lithuanian" class="gflag nturl" style="background-position:-500px -300px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Lithuanian"></a><a href="#" onclick="doGTranslate('en|mk');return false;" title="Macedonian" class="gflag nturl" style="background-position:-200px -600px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Macedonian"></a><a href="#" onclick="doGTranslate('en|ms');return false;" title="Malay" class="gflag nturl" style="background-position:-400px -500px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Malay"></a><a href="#" onclick="doGTranslate('en|mt');return false;" title="Maltese" class="gflag nturl" style="background-position:-700px -400px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Maltese"></a><a href="#" onclick="doGTranslate('en|no');return false;" title="Norwegian" class="gflag nturl" style="background-position:-100px -200px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Norwegian"></a><a href="#" onclick="doGTranslate('en|fa');return false;" title="Persian" class="gflag nturl" style="background-position:-200px -500px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Persian"></a><a href="#" onclick="doGTranslate('en|pl');return false;" title="Polish" class="gflag nturl" style="background-position:-200px -200px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Polish"></a><a href="#" onclick="doGTranslate('en|pt');return false;" title="Portuguese" class="gflag nturl" style="background-position:-300px -200px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Portuguese"></a><a href="#" onclick="doGTranslate('en|ro');return false;" title="Romanian" class="gflag nturl" style="background-position:-400px -200px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Romanian"></a><a href="#" onclick="doGTranslate('en|ru');return false;" title="Russian" class="gflag nturl" style="background-position:-500px -200px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Russian"></a><a href="#" onclick="doGTranslate('en|sr');return false;" title="Serbian" class="gflag nturl" style="background-position:-600px -300px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Serbian"></a><a href="#" onclick="doGTranslate('en|sk');return false;" title="Slovak" class="gflag nturl" style="background-position:-700px -300px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Slovak"></a><a href="#" onclick="doGTranslate('en|sl');return false;" title="Slovenian" class="gflag nturl" style="background-position:-0px -400px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Slovenian"></a><a href="#" onclick="doGTranslate('en|es');return false;" title="Spanish" class="gflag nturl" style="background-position:-600px -200px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Spanish"></a><a href="#" onclick="doGTranslate('en|sw');return false;" title="Swahili" class="gflag nturl" style="background-position:-500px -500px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Swahili"></a><a href="#" onclick="doGTranslate('en|sv');return false;" title="Swedish" class="gflag nturl" style="background-position:-700px -200px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Swedish"></a><a href="#" onclick="doGTranslate('en|th');return false;" title="Thai" class="gflag nturl" style="background-position:-0px -500px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Thai"></a><a href="#" onclick="doGTranslate('en|tr');return false;" title="Turkish" class="gflag nturl" style="background-position:-100px -500px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Turkish"></a><a href="#" onclick="doGTranslate('en|uk');return false;" title="Ukrainian" class="gflag nturl" style="background-position:-100px -400px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Ukrainian"></a><a href="#" onclick="doGTranslate('en|ur');return false;" title="Urdu" class="gflag nturl" style="background-position:-100px -700px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Urdu"></a><a href="#" onclick="doGTranslate('en|vi');return false;" title="Vietnamese" class="gflag nturl" style="background-position:-200px -400px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Vietnamese"></a><a href="#" onclick="doGTranslate('en|bn');return false;" title="Bengali" class="gflag nturl" style="background-position:-200px -700px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Bengali"></a><a href="#" onclick="doGTranslate('en|bs');return false;" title="Bosnian" class="gflag nturl" style="background-position:-300px -700px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Bosnian"></a><a href="#" onclick="doGTranslate('en|km');return false;" title="Khmer" class="gflag nturl" style="background-position:-400px -800px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Khmer"></a><a href="#" onclick="doGTranslate('en|lo');return false;" title="Lao" class="gflag nturl" style="background-position:-500px -800px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Lao"></a><a href="#" onclick="doGTranslate('en|mi');return false;" title="Maori" class="gflag nturl" style="background-position:-700px -800px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Maori"></a><a href="#" onclick="doGTranslate('en|mn');return false;" title="Mongolian" class="gflag nturl" style="background-position:-100px -900px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Mongolian"></a><a href="#" onclick="doGTranslate('en|ne');return false;" title="Nepali" class="gflag nturl" style="background-position:-200px -900px;"><img src="//gtranslate.net/flags/blank.png" height="24" width="24" alt="Nepali"></a>
+                <br>
+                <p class="text-center" style="color: #fff!important;">Choose your language by menu:</p>
+                <select onchange="doGTranslate(this);"><option value="">Select Language</option><option value="en|af">Afrikaans</option><option value="en|sq">Albanian</option><option value="en|ar">Arabic</option><option value="en|hy">Armenian</option><option value="en|az">Azerbaijani</option><option value="en|eu">Basque</option><option value="en|be">Belarusian</option><option value="en|bg">Bulgarian</option><option value="en|ca">Catalan</option><option value="en|zh-CN">Chinese (Simplified)</option><option value="en|zh-TW">Chinese (Traditional)</option><option value="en|hr">Croatian</option><option value="en|cs">Czech</option><option value="en|da">Danish</option><option value="en|nl">Dutch</option><option value="en|en">English</option><option value="en|et">Estonian</option><option value="en|tl">Filipino</option><option value="en|fi">Finnish</option><option value="en|fr">French</option><option value="en|gl">Galician</option><option value="en|ka">Georgian</option><option value="en|de">German</option><option value="en|el">Greek</option><option value="en|ht">Haitian Creole</option><option value="en|iw">Hebrew</option><option value="en|hi">Hindi</option><option value="en|hu">Hungarian</option><option value="en|is">Icelandic</option><option value="en|id">Indonesian</option><option value="en|ga">Irish</option><option value="en|it">Italian</option><option value="en|ja">Japanese</option><option value="en|ko">Korean</option><option value="en|lv">Latvian</option><option value="en|lt">Lithuanian</option><option value="en|mk">Macedonian</option><option value="en|ms">Malay</option><option value="en|mt">Maltese</option><option value="en|no">Norwegian</option><option value="en|fa">Persian</option><option value="en|pl">Polish</option><option value="en|pt">Portuguese</option><option value="en|ro">Romanian</option><option value="en|ru">Russian</option><option value="en|sr">Serbian</option><option value="en|sk">Slovak</option><option value="en|sl">Slovenian</option><option value="en|es">Spanish</option><option value="en|sw">Swahili</option><option value="en|sv">Swedish</option><option value="en|th">Thai</option><option value="en|tr">Turkish</option><option value="en|uk">Ukrainian</option><option value="en|ur">Urdu</option><option value="en|vi">Vietnamese</option><option value="en|cy">Welsh</option><option value="en|yi">Yiddish</option></select><div id="google_translate_element2"> <div class="skiptranslate goog-te-gadget" dir="ltr" style=""><div id=":0.targetLanguage"><select class="goog-te-combo" aria-label="Widget Terjemahan Bahasa"><option value="">Pilih Bahasa</option><option value="id">Indonesia</option><option value="ab">Abkhaz</option><option value="ace">Aceh</option><option value="ach">Acoli</option><option value="aa">Afar</option><option value="af">Afrikaans</option><option value="sq">Albania</option><option value="alz">Alur</option><option value="am">Amharik</option><option value="ar">Arab</option><option value="hy">Armenia</option><option value="as">Assam</option><option value="av">Avar</option><option value="awa">Awadhi</option><option value="ay">Aymara</option><option value="az">Azerbaijan</option><option value="ban">Bali</option><option value="bal">Baluchi</option><option value="bm">Bambara</option><option value="bci">Baoulé</option><option value="ba">Bashkir</option><option value="eu">Bask</option><option value="btx">Batak Karo</option><option value="bts">Batak Simalungun</option><option value="bbc">Batak Toba</option><option value="nl">Belanda</option><option value="be">Belarusia</option><option value="bem">Bemba</option><option value="bn">Bengali</option><option value="bew">Betawi</option><option value="bho">Bhojpuri</option><option value="bik">Bikol</option><option value="bs">Bosnia</option><option value="br">Breton</option><option value="bg">Bulgaria</option><option value="bua">Buriat</option><option value="cs">Ceko</option><option value="ch">Chamorro</option><option value="ce">Chechen</option><option value="ny">Chichewa</option><option value="zh-CN">China (Aks. Sederhana)</option><option value="zh-TW">China (Aks. Tradisional)</option><option value="chk">Chuuke</option><option value="cv">Chuvash</option><option value="fa-AF">Dari</option><option value="da">Denmark</option><option value="din">Dinka</option><option value="dv">Divehi</option><option value="doi">Dogri</option><option value="dov">Dombe</option><option value="dyu">Dyula</option><option value="dz">Dzongkha</option><option value="eo">Esperanto</option><option value="et">Estonia</option><option value="ee">Ewe</option><option value="fo">Faroe</option><option value="fa">Farsi</option><option value="fj">Fiji</option><option value="fi">Finlandia</option><option value="fon">Fon</option><option value="fy">Frisia</option><option value="fur">Friuli</option><option value="ff">Fulani</option><option value="gaa">Ga</option><option value="gd">Gaelik Skotlandia</option><option value="gl">Galisia</option><option value="ka">Georgia</option><option value="gn">Guarani</option><option value="gu">Gujarati</option><option value="cnh">Hakha Chin</option><option value="ha">Hausa</option><option value="haw">Hawaii</option><option value="hil">Hiligaynon</option><option value="hi">Hindi</option><option value="hmn">Hmong</option><option value="hu">Hungaria</option><option value="hrx">Hunsrik</option><option value="iba">Iban</option><option value="iw">Ibrani</option><option value="ig">Igbo</option><option value="ilo">Iloko</option><option value="iu-Latn">Inuktut (Latin)</option><option value="iu">Inuktut (Silabis)</option><option value="ga">Irlandia</option><option value="is">Islandia</option><option value="it">Italia</option><option value="jw">Jawa</option><option value="ja">Jepang</option><option value="de">Jerman</option><option value="kac">Jingpo</option><option value="kl">Kalaallisut</option><option value="kn">Kannada</option><option value="yue">Kanton</option><option value="kr">Kanuri</option><option value="ca">Katalan</option><option value="kk">Kazakh</option><option value="kek">Kekchi</option><option value="kha">Khasi</option><option value="km">Khmer</option><option value="cgg">Kiga</option><option value="rw">Kinyarwanda</option><option value="ky">Kirgiz</option><option value="ktu">Kituba</option><option value="trp">Kokborok</option><option value="kv">Komi</option><option value="kg">Kongo</option><option value="gom">Konkani</option><option value="ko">Korea</option><option value="co">Korsika</option><option value="ht">Kreol Haiti</option><option value="mfe">Kreol Mauritius</option><option value="crs">Kreol Seselwa</option><option value="kri">Krio</option><option value="hr">Kroasia</option><option value="ku">Kurdi (Kurmanji)</option><option value="ckb">Kurdi (Sorani)</option><option value="lo">Lao</option><option value="ltg">Latgalia</option><option value="la">Latin</option><option value="lv">Latvia</option><option value="lij">Liguria</option><option value="li">Limburgia</option><option value="ln">Lingala</option><option value="lt">Lituania</option><option value="lmo">Lombard</option><option value="lg">Luganda</option><option value="lb">Luksemburg</option><option value="luo">Luo</option><option value="mad">Madura</option><option value="mai">Maithili</option><option value="mak">Makassar</option><option value="mk">Makedonia</option><option value="mg">Malagasi</option><option value="ml">Malayalam</option><option value="mt">Malta</option><option value="mam">Mam</option><option value="gv">Manx</option><option value="mi">Maori</option><option value="mr">Marathi</option><option value="mh">Marshall</option><option value="mwr">Marwari</option><option value="yua">Maya Yukatek</option><option value="chm">Meadow Mari</option><option value="mni-Mtei">Meitei (Manipuri)</option><option value="ms">Melayu</option><option value="ms-Arab">Melayu (Jawi)</option><option value="min">Minangkabau</option><option value="lus">Mizo</option><option value="mn">Mongolia</option><option value="my">Myanmar</option><option value="bm-Nkoo">N’Ko</option><option value="nhe">Nahuatl (Huasteca Timur)</option><option value="ndc-ZW">Ndau</option><option value="nr">Ndebele (Selatan)</option><option value="ne">Nepal</option><option value="new">Nepal Bhasa (Newari)</option><option value="no">Norwegia</option><option value="nus">Nuer</option><option value="or">Odia (Oriya)</option><option value="om">Oromo</option><option value="oc">Ositania</option><option value="os">Ossetia</option><option value="pam">Pampanga</option><option value="pag">Pangasina</option><option value="pap">Papiamento</option><option value="ps">Pashto</option><option value="jam">Patois Jamaika</option><option value="pl">Polandia</option><option value="pt">Portugis (Brasil)</option><option value="pt-PT">Portugis (Portugal)</option><option value="fr">Prancis</option><option value="fr-CA">Prancis (Kanada)</option><option value="pa">Punjabi (Gurmukhi)</option><option value="pa-Arab">Punjabi (Shahmukhi)</option><option value="qu">Quechua</option><option value="rom">Romani</option><option value="ro">Rumania</option><option value="rn">Rundi</option><option value="ru">Rusia</option><option value="se">Sami (Utara)</option><option value="sm">Samoa</option><option value="sg">Sango</option><option value="sa">Sanskerta</option><option value="sat">Santali (Chiki Lama)</option><option value="sat-Latn">Santali (Latin)</option><option value="ceb">Sebuano</option><option value="nso">Sepedi</option><option value="sr">Serb</option><option value="st">Sesotho</option><option value="shn">Shan</option><option value="sn">Shona</option><option value="szl">Silesia</option><option value="sd">Sindhi</option><option value="si">Sinhala</option><option value="scn">Sisilia</option><option value="sk">Slovakia</option><option value="sl">Slovenia</option><option value="so">Somali</option><option value="es">Spanyol</option><option value="su">Sunda</option><option value="sus">Susu</option><option value="sw">Swahili</option><option value="ss">Swati</option><option value="sv">Swedia</option><option value="tl">Tagalog</option><option value="ty">Tahiti</option><option value="tg">Tajik</option><option value="ber-Latn">Tamazight</option><option value="ber">Tamazight (Tifinagh)</option><option value="ta">Tamil</option><option value="tt">Tatar</option><option value="crh-Latn">Tatar Krimea (Latin)</option><option value="crh">Tatar Krimea (Sirilik)</option><option value="te">Telugu</option><option value="tet">Tetun</option><option value="th">Thai</option><option value="bo">Tibet</option><option value="ti">Tigrinya</option><option value="tiv">Tiv</option><option value="tpi">Tok Pisin</option><option value="to">Tonga</option><option value="lua">Tshiluba</option><option value="ts">Tsonga</option><option value="tn">Tswana</option><option value="tcy">Tulu</option><option value="tum">Tumbuka</option><option value="tr">Turkiye</option><option value="tk">Turkmen</option><option value="tyv">Tuvinia</option><option value="ak">Twi</option><option value="udm">Udmurt</option><option value="uk">Ukraina</option><option value="ur">Urdu</option><option value="ug">Uyghur</option><option value="uz">Uzbek</option><option value="ve">Venda</option><option value="vec">Venesia</option><option value="vi">Vietnam</option><option value="war">Warai</option><option value="cy">Welsh</option><option value="wo">Wolof</option><option value="xh">Xhosa</option><option value="sah">Yakut</option><option value="yi">Yiddi</option><option value="yo">Yoruba</option><option value="el">Yunani</option><option value="zap">Zapotek</option><option value="zu">Zulu</option></select></div>Diberdayakan oleh <span style="white-space:nowrap"><a class="VIpgJd-ZVi9od-l4eHX-hSRGPd" href="https://translate.google.com" target="_blank"><img src="https://www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_42x16dp.png" width="37px" height="14px" style="padding-right: 3px" alt="Google Terjemahan">Terjemahan</a></span></div></div>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="content">
-      <h2>Ready to Keep Watching?</h2>
-      <p>
-        Tap the play button on the preview to continue to the next page.
-        Discover more content on UtagVideos.
-      </p>
+</div>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mopie fixed-top">
+        <a class="navbar-brand" href="/">
+            <img width="30" src="https://srv1.sixstream.online/themes/g-stream/images/logo.png">
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarsExample04">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" id="dropdown04" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Movies <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                    <div class="dropdown-menu mop" aria-labelledby="dropdown04">
+                        <div class="row">
+                            <div class="col-12">
+                                <a class="dropdown-item" href="https://srv1.sixstream.online/p/movies-nowplay/">Now Playing</a>
+                                <a class="dropdown-item" href="https://srv1.sixstream.online/p/popular-movies/">Popular</a>
+                                <a class="dropdown-item" href="https://srv1.sixstream.online/p/toprated-movies/">Top Rated</a>
+                                <a class="dropdown-item" href="https://srv1.sixstream.online/p/upcoming-movies/">Coming Soon</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" id="dropdown04" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">TV Shows <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                    <div class="dropdown-menu mop" aria-labelledby="dropdown04">
+                        <div class="row">
+                            <div class="col-12">
+                                <a class="dropdown-item" href="https://srv1.sixstream.online/p/tv-airing/">Airing</a>
+                                <a class="dropdown-item" href="https://srv1.sixstream.online/p/tv-popular/">Popular</a>
+                                <a class="dropdown-item" href="https://srv1.sixstream.online/p/tv-ontheair/">On The Air</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" id="dropdown04" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Genres <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                    <div class="dropdown-menu px-3" aria-labelledby="dropdown04">
+                        <div class="row">
+                            <div class="col-6 px-0">
+                                 <a class="dropdown-item" href="/genre/action/28" title="Action">Action</a>
+                                 <a class="dropdown-item" href="/genre/adventure/12" title="Adventure">Adventure</a>
+                                 <a class="dropdown-item" href="/genre/animation/16" title="Animation">Animation</a>
+                                 <a class="dropdown-item" href="/genre/comedy/35" title="Comedy">Comedy</a>
+                                 <a class="dropdown-item" href="/genre/crime/80" title="Crime">Crime</a>
+                                 <a class="dropdown-item" href="/genre/documentary/99" title="Documentary">Documentary</a>
+                                 <a class="dropdown-item" href="/genre/drama/18" title="Drama">Drama</a>
+                                 <a class="dropdown-item" href="/genre/family/10751" title="Family">Family</a>
+                                 <a class="dropdown-item" href="/genre/fantasy/14" title="Fantasy">Fantasy</a>
+                                 <a class="dropdown-item" href="/genre/history/36" title="History">History</a>
+                            </div>
+                            <div class="col-6 px-0">
+                                 <a class="dropdown-item" href="/genre/horror/27" title="Horror">Horror</a>
+                                 <a class="dropdown-item" href="/genre/music/10402" title="Music">Music</a>
+                                 <a class="dropdown-item" href="/genre/mystery/9648" title="Mystery">Mystery</a>
+                                 <a class="dropdown-item" href="/genre/romance/10749" title="Romance">Romance</a>
+                                 <a class="dropdown-item" href="/genre/science-fiction/878" title="Science Fiction">Science Fiction</a>
+                                 <a class="dropdown-item" href="/genre/tv-movie/10770" title="TV Movie">TV Movie</a>
+                                 <a class="dropdown-item" href="/genre/thriller/53" title="Thriller">Thriller</a>
+                                 <a class="dropdown-item" href="/genre/war/10752" title="War">War</a>
+                                 <a class="dropdown-item" href="/genre/western/37" title="Western">Western</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <form class="input-group my-2 my-md-0 mr-md-3 bg-faded" action="/" method="GET">
+                    <input type="text" class="form-control" name="s" placeholder="Search..." aria-label="Search...">
+                    <div class="input-group-append">
+                        <button class="btn btn-search focus-no-sh" type="submit">
+    <i class="fa fa-search" aria-hidden="true"></i>
+</button>
+                    </div>
+                </form>
+                <li class="nav-item">
+                    <div class="nav-link cursor mb-3 mb-md-0" data-toggle="modal" data-target="#modalLang"><i class="fa fa-globe" aria-hidden="true"></i></div>
+                </li>
+                <li class="nav-item">
+                    <button class="btn btn-outline-theme ml-md-3 mb-3 mb-md-0 sign-in">Sign In</button>
+                </li>
+                <li class="nav-item">
+                    <a href="/loading" class="btn btn-theme ml-md-3">Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav><script src="https://srv1.sixstream.online/themes/g-stream/js/s.js"></script>
+ <section class="px-4r">
+        <div class="backdrop" style="background-image: url(https://image.tmdb.org/t/p/original/3JCU7NkZeljHmEVgGGhfWouuewP.jpg)"></div>
+        <div class="container">
+<div id="player-1" class="row">
+    <div class="embed-responsive embed-responsive-16by9">
+        <div playsinline="true" webkit-playsinline="true" data-setup="" poster="https://image.tmdb.org/t/p/original/3JCU7NkZeljHmEVgGGhfWouuewP.jpg" preload="none" class="video-js vjs-16-9 vjs-big-play-centered vjs-paused play-video-dimensions vjs-controls-enabled vjs-workinghover vjs-v7 vjs-user-active" id="play-video" tabindex="-1" lang="{{ str_replace('_', '-', app()-&gt;getlocale()) }}" role="region" aria-label="Video Player"><video id="play-video_html5_api" class="vjs-tech" preload="none" poster="https://image.tmdb.org/t/p/original/3JCU7NkZeljHmEVgGGhfWouuewP.jpg" data-setup="" webkit-playsinline="true" playsinline="playsinline" tabindex="-1" src="/Movie.mp4">
+            <source src="/Movie.mp4" type="video/mp4" label="SD">
+            <source src="/Movie.mp4" type="video/mp4" label="HD">
+            
+            
+            
+            
+            
+        </video><div class="vjs-poster" tabindex="-1" aria-disabled="false" style="background-image: url(&quot;https://image.tmdb.org/t/p/original/3JCU7NkZeljHmEVgGGhfWouuewP.jpg&quot;);"></div><div class="vjs-text-track-display" aria-live="off" aria-atomic="true"><div style="position: absolute; inset: 0px; margin: 1.5%;"></div></div><div class="vjs-loading-spinner" dir="ltr"><span class="vjs-control-text">Video Player is loading.</span></div><button class="vjs-big-play-button" type="button" title="Play Video" aria-disabled="false"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Play Video</span></button><div class="vjs-control-bar" dir="ltr"><button class="vjs-play-control vjs-control vjs-button" type="button" title="Play" aria-disabled="false"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Play</span></button><div class="vjs-volume-panel vjs-control vjs-volume-panel-horizontal"><button class="vjs-mute-control vjs-control vjs-button vjs-vol-3" type="button" title="Mute" aria-disabled="false"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Mute</span></button><div class="vjs-volume-control vjs-control vjs-volume-horizontal"><div tabindex="0" class="vjs-volume-bar vjs-slider-bar vjs-slider vjs-slider-horizontal" role="slider" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Volume Level" aria-live="polite" aria-valuetext="100%"><div class="vjs-volume-level"><span class="vjs-control-text"></span></div></div></div></div><div class="vjs-current-time vjs-time-control vjs-control"><span class="vjs-control-text" role="presentation">Current Time&nbsp;</span><span class="vjs-current-time-display" aria-live="off" role="presentation">0:00</span></div><div class="vjs-time-control vjs-time-divider" aria-hidden="true"><div><span>/</span></div></div><div class="vjs-duration vjs-time-control vjs-control"><span class="vjs-control-text" role="presentation">Duration&nbsp;</span><span class="vjs-duration-display" aria-live="off" role="presentation">2:09:00</span></div><div class="vjs-progress-control vjs-control disabled"><div class="vjs-progress-holder vjs-slider vjs-slider-horizontal disabled" role="slider" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progress Bar"><div class="vjs-load-progress"><span class="vjs-control-text"><span>Loaded</span>: <span class="vjs-control-text-loaded-percentage">0%</span></span></div><div class="vjs-mouse-display vjs-hidden"><div class="vjs-time-tooltip" aria-hidden="true"></div></div><div class="vjs-play-progress vjs-slider-bar" aria-hidden="true"><div class="vjs-time-tooltip" aria-hidden="true"></div></div></div></div><div class="vjs-live-control vjs-control vjs-hidden"><div class="vjs-live-display" aria-live="off"><span class="vjs-control-text">Stream Type&nbsp;</span>LIVE</div></div><button class="vjs-seek-to-live-control vjs-control vjs-at-live-edge" type="button" title="Seek to live, currently playing live" aria-disabled="true"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Seek to live, currently playing live</span><span class="vjs-seek-to-live-text" aria-hidden="true">LIVE</span></button><div class="vjs-remaining-time vjs-time-control vjs-control"><span class="vjs-control-text" role="presentation">Remaining Time&nbsp;</span><span aria-hidden="true">-</span><span class="vjs-remaining-time-display" aria-live="off" role="presentation">0:00</span></div><div class="vjs-custom-control-spacer vjs-spacer ">&nbsp;</div><div class="vjs-playback-rate vjs-menu-button vjs-menu-button-popup vjs-control vjs-button vjs-hidden"><button class="vjs-playback-rate vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Playback Rate" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Playback Rate</span></button><div class="vjs-menu"><ul class="vjs-menu-content" role="menu"></ul></div><div class="vjs-playback-rate-value">1x</div></div><div class="vjs-chapters-button vjs-menu-button vjs-menu-button-popup vjs-control vjs-button vjs-hidden"><button class="vjs-chapters-button vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Chapters" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Chapters</span></button><div class="vjs-menu"><ul class="vjs-menu-content" role="menu"><li class="vjs-menu-title" tabindex="-1">Chapters</li></ul></div></div><div class="vjs-descriptions-button vjs-menu-button vjs-menu-button-popup vjs-control vjs-button vjs-hidden"><button class="vjs-descriptions-button vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Descriptions" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Descriptions</span></button><div class="vjs-menu"><ul class="vjs-menu-content" role="menu"><li class="vjs-menu-item vjs-selected" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="true"><span class="vjs-menu-item-text">descriptions off</span><span class="vjs-control-text" aria-live="polite">, selected</span></li></ul></div></div><div class="vjs-subs-caps-button vjs-menu-button vjs-menu-button-popup vjs-control vjs-button"><button class="vjs-subs-caps-button vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Subtitles" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Subtitles</span></button><div class="vjs-menu"><ul class="vjs-menu-content" role="menu"><li class="vjs-menu-item vjs-texttrack-settings" tabindex="-1" role="menuitem" aria-disabled="false"><span class="vjs-menu-item-text">subtitles settings</span><span class="vjs-control-text" aria-live="polite">, opens subtitles settings dialog</span></li><li class="vjs-menu-item vjs-selected" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="true"><span class="vjs-menu-item-text">subtitles off</span><span class="vjs-control-text" aria-live="polite">, selected</span></li><li class="vjs-menu-item vjs-subtitles-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">English</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item vjs-subtitles-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">French</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item vjs-subtitles-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">Germany</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item vjs-subtitles-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">Netherland</span><span class="vjs-control-text" aria-live="polite"></span></li><li class="vjs-menu-item vjs-subtitles-menu-item" tabindex="-1" role="menuitemradio" aria-disabled="false" aria-checked="false"><span class="vjs-menu-item-text">Italy</span><span class="vjs-control-text" aria-live="polite"></span></li></ul></div></div><div class="vjs-audio-button vjs-menu-button vjs-menu-button-popup vjs-control vjs-button vjs-hidden"><button class="vjs-audio-button vjs-menu-button vjs-menu-button-popup vjs-button" type="button" aria-disabled="false" title="Audio Track" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Audio Track</span></button><div class="vjs-menu"><ul class="vjs-menu-content" role="menu"></ul></div></div><button class="vjs-fullscreen-control vjs-control vjs-button" type="button" title="Fullscreen" aria-disabled="false"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Fullscreen</span></button></div><div class="vjs-error-display vjs-modal-dialog vjs-hidden " tabindex="-1" aria-describedby="play-video_component_393_description" aria-hidden="true" aria-label="Modal Window" role="dialog"><p class="vjs-modal-dialog-description vjs-control-text" id="play-video_component_393_description">This is a modal window.</p><div class="vjs-modal-dialog-content" role="document"></div></div><div class="vjs-modal-dialog vjs-hidden  vjs-text-track-settings" tabindex="-1" aria-describedby="play-video_component_399_description" aria-hidden="true" aria-label="Caption Settings Dialog" role="dialog"><p class="vjs-modal-dialog-description vjs-control-text" id="play-video_component_399_description">Beginning of dialog window. Escape will cancel and close the window.</p><div class="vjs-modal-dialog-content" role="document"><div class="vjs-track-settings-colors"><fieldset class="vjs-fg-color vjs-track-setting"><legend id="captions-text-legend-play-video_component_399">Text</legend><label id="captions-foreground-color-play-video_component_399" class="vjs-label">Color</label><select aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-color-play-video_component_399"><option id="captions-foreground-color-play-video_component_399-White" value="#FFF" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-color-play-video_component_399 captions-foreground-color-play-video_component_399-White">White</option><option id="captions-foreground-color-play-video_component_399-Black" value="#000" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-color-play-video_component_399 captions-foreground-color-play-video_component_399-Black">Black</option><option id="captions-foreground-color-play-video_component_399-Red" value="#F00" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-color-play-video_component_399 captions-foreground-color-play-video_component_399-Red">Red</option><option id="captions-foreground-color-play-video_component_399-Green" value="#0F0" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-color-play-video_component_399 captions-foreground-color-play-video_component_399-Green">Green</option><option id="captions-foreground-color-play-video_component_399-Blue" value="#00F" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-color-play-video_component_399 captions-foreground-color-play-video_component_399-Blue">Blue</option><option id="captions-foreground-color-play-video_component_399-Yellow" value="#FF0" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-color-play-video_component_399 captions-foreground-color-play-video_component_399-Yellow">Yellow</option><option id="captions-foreground-color-play-video_component_399-Magenta" value="#F0F" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-color-play-video_component_399 captions-foreground-color-play-video_component_399-Magenta">Magenta</option><option id="captions-foreground-color-play-video_component_399-Cyan" value="#0FF" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-color-play-video_component_399 captions-foreground-color-play-video_component_399-Cyan">Cyan</option></select><span class="vjs-text-opacity vjs-opacity"><label id="captions-foreground-opacity-play-video_component_399" class="vjs-label">Transparency</label><select aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-opacity-play-video_component_399"><option id="captions-foreground-opacity-play-video_component_399-Opaque" value="1" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-opacity-play-video_component_399 captions-foreground-opacity-play-video_component_399-Opaque">Opaque</option><option id="captions-foreground-opacity-play-video_component_399-SemiTransparent" value="0.5" aria-labelledby="captions-text-legend-play-video_component_399 captions-foreground-opacity-play-video_component_399 captions-foreground-opacity-play-video_component_399-SemiTransparent">Semi-Transparent</option></select></span></fieldset><fieldset class="vjs-bg-color vjs-track-setting"><legend id="captions-background-play-video_component_399">Background</legend><label id="captions-background-color-play-video_component_399" class="vjs-label">Color</label><select aria-labelledby="captions-background-play-video_component_399 captions-background-color-play-video_component_399"><option id="captions-background-color-play-video_component_399-Black" value="#000" aria-labelledby="captions-background-play-video_component_399 captions-background-color-play-video_component_399 captions-background-color-play-video_component_399-Black">Black</option><option id="captions-background-color-play-video_component_399-White" value="#FFF" aria-labelledby="captions-background-play-video_component_399 captions-background-color-play-video_component_399 captions-background-color-play-video_component_399-White">White</option><option id="captions-background-color-play-video_component_399-Red" value="#F00" aria-labelledby="captions-background-play-video_component_399 captions-background-color-play-video_component_399 captions-background-color-play-video_component_399-Red">Red</option><option id="captions-background-color-play-video_component_399-Green" value="#0F0" aria-labelledby="captions-background-play-video_component_399 captions-background-color-play-video_component_399 captions-background-color-play-video_component_399-Green">Green</option><option id="captions-background-color-play-video_component_399-Blue" value="#00F" aria-labelledby="captions-background-play-video_component_399 captions-background-color-play-video_component_399 captions-background-color-play-video_component_399-Blue">Blue</option><option id="captions-background-color-play-video_component_399-Yellow" value="#FF0" aria-labelledby="captions-background-play-video_component_399 captions-background-color-play-video_component_399 captions-background-color-play-video_component_399-Yellow">Yellow</option><option id="captions-background-color-play-video_component_399-Magenta" value="#F0F" aria-labelledby="captions-background-play-video_component_399 captions-background-color-play-video_component_399 captions-background-color-play-video_component_399-Magenta">Magenta</option><option id="captions-background-color-play-video_component_399-Cyan" value="#0FF" aria-labelledby="captions-background-play-video_component_399 captions-background-color-play-video_component_399 captions-background-color-play-video_component_399-Cyan">Cyan</option></select><span class="vjs-bg-opacity vjs-opacity"><label id="captions-background-opacity-play-video_component_399" class="vjs-label">Transparency</label><select aria-labelledby="captions-background-play-video_component_399 captions-background-opacity-play-video_component_399"><option id="captions-background-opacity-play-video_component_399-Opaque" value="1" aria-labelledby="captions-background-play-video_component_399 captions-background-opacity-play-video_component_399 captions-background-opacity-play-video_component_399-Opaque">Opaque</option><option id="captions-background-opacity-play-video_component_399-SemiTransparent" value="0.5" aria-labelledby="captions-background-play-video_component_399 captions-background-opacity-play-video_component_399 captions-background-opacity-play-video_component_399-SemiTransparent">Semi-Transparent</option><option id="captions-background-opacity-play-video_component_399-Transparent" value="0" aria-labelledby="captions-background-play-video_component_399 captions-background-opacity-play-video_component_399 captions-background-opacity-play-video_component_399-Transparent">Transparent</option></select></span></fieldset><fieldset class="vjs-window-color vjs-track-setting"><legend id="captions-window-play-video_component_399">Window</legend><label id="captions-window-color-play-video_component_399" class="vjs-label">Color</label><select aria-labelledby="captions-window-play-video_component_399 captions-window-color-play-video_component_399"><option id="captions-window-color-play-video_component_399-Black" value="#000" aria-labelledby="captions-window-play-video_component_399 captions-window-color-play-video_component_399 captions-window-color-play-video_component_399-Black">Black</option><option id="captions-window-color-play-video_component_399-White" value="#FFF" aria-labelledby="captions-window-play-video_component_399 captions-window-color-play-video_component_399 captions-window-color-play-video_component_399-White">White</option><option id="captions-window-color-play-video_component_399-Red" value="#F00" aria-labelledby="captions-window-play-video_component_399 captions-window-color-play-video_component_399 captions-window-color-play-video_component_399-Red">Red</option><option id="captions-window-color-play-video_component_399-Green" value="#0F0" aria-labelledby="captions-window-play-video_component_399 captions-window-color-play-video_component_399 captions-window-color-play-video_component_399-Green">Green</option><option id="captions-window-color-play-video_component_399-Blue" value="#00F" aria-labelledby="captions-window-play-video_component_399 captions-window-color-play-video_component_399 captions-window-color-play-video_component_399-Blue">Blue</option><option id="captions-window-color-play-video_component_399-Yellow" value="#FF0" aria-labelledby="captions-window-play-video_component_399 captions-window-color-play-video_component_399 captions-window-color-play-video_component_399-Yellow">Yellow</option><option id="captions-window-color-play-video_component_399-Magenta" value="#F0F" aria-labelledby="captions-window-play-video_component_399 captions-window-color-play-video_component_399 captions-window-color-play-video_component_399-Magenta">Magenta</option><option id="captions-window-color-play-video_component_399-Cyan" value="#0FF" aria-labelledby="captions-window-play-video_component_399 captions-window-color-play-video_component_399 captions-window-color-play-video_component_399-Cyan">Cyan</option></select><span class="vjs-window-opacity vjs-opacity"><label id="captions-window-opacity-play-video_component_399" class="vjs-label">Transparency</label><select aria-labelledby="captions-window-play-video_component_399 captions-window-opacity-play-video_component_399"><option id="captions-window-opacity-play-video_component_399-Transparent" value="0" aria-labelledby="captions-window-play-video_component_399 captions-window-opacity-play-video_component_399 captions-window-opacity-play-video_component_399-Transparent">Transparent</option><option id="captions-window-opacity-play-video_component_399-SemiTransparent" value="0.5" aria-labelledby="captions-window-play-video_component_399 captions-window-opacity-play-video_component_399 captions-window-opacity-play-video_component_399-SemiTransparent">Semi-Transparent</option><option id="captions-window-opacity-play-video_component_399-Opaque" value="1" aria-labelledby="captions-window-play-video_component_399 captions-window-opacity-play-video_component_399 captions-window-opacity-play-video_component_399-Opaque">Opaque</option></select></span></fieldset></div><div class="vjs-track-settings-font"><fieldset class="vjs-font-percent vjs-track-setting"><legend id="captions-font-size-play-video_component_399" class="">Font Size</legend><select aria-labelledby="captions-font-size-play-video_component_399"><option id="captions-font-size-play-video_component_399-50" value="0.50" aria-labelledby="captions-font-size-play-video_component_399 captions-font-size-play-video_component_399-50">50%</option><option id="captions-font-size-play-video_component_399-75" value="0.75" aria-labelledby="captions-font-size-play-video_component_399 captions-font-size-play-video_component_399-75">75%</option><option id="captions-font-size-play-video_component_399-100" value="1.00" aria-labelledby="captions-font-size-play-video_component_399 captions-font-size-play-video_component_399-100">100%</option><option id="captions-font-size-play-video_component_399-125" value="1.25" aria-labelledby="captions-font-size-play-video_component_399 captions-font-size-play-video_component_399-125">125%</option><option id="captions-font-size-play-video_component_399-150" value="1.50" aria-labelledby="captions-font-size-play-video_component_399 captions-font-size-play-video_component_399-150">150%</option><option id="captions-font-size-play-video_component_399-175" value="1.75" aria-labelledby="captions-font-size-play-video_component_399 captions-font-size-play-video_component_399-175">175%</option><option id="captions-font-size-play-video_component_399-200" value="2.00" aria-labelledby="captions-font-size-play-video_component_399 captions-font-size-play-video_component_399-200">200%</option><option id="captions-font-size-play-video_component_399-300" value="3.00" aria-labelledby="captions-font-size-play-video_component_399 captions-font-size-play-video_component_399-300">300%</option><option id="captions-font-size-play-video_component_399-400" value="4.00" aria-labelledby="captions-font-size-play-video_component_399 captions-font-size-play-video_component_399-400">400%</option></select></fieldset><fieldset class="vjs-edge-style vjs-track-setting"><legend id="play-video_component_399" class="">Text Edge Style</legend><select aria-labelledby="play-video_component_399"><option id="play-video_component_399-None" value="none" aria-labelledby="play-video_component_399 play-video_component_399-None">None</option><option id="play-video_component_399-Raised" value="raised" aria-labelledby="play-video_component_399 play-video_component_399-Raised">Raised</option><option id="play-video_component_399-Depressed" value="depressed" aria-labelledby="play-video_component_399 play-video_component_399-Depressed">Depressed</option><option id="play-video_component_399-Uniform" value="uniform" aria-labelledby="play-video_component_399 play-video_component_399-Uniform">Uniform</option><option id="play-video_component_399-Dropshadow" value="dropshadow" aria-labelledby="play-video_component_399 play-video_component_399-Dropshadow">Dropshadow</option></select></fieldset><fieldset class="vjs-font-family vjs-track-setting"><legend id="captions-font-family-play-video_component_399" class="">Font Family</legend><select aria-labelledby="captions-font-family-play-video_component_399"><option id="captions-font-family-play-video_component_399-ProportionalSansSerif" value="proportionalSansSerif" aria-labelledby="captions-font-family-play-video_component_399 captions-font-family-play-video_component_399-ProportionalSansSerif">Proportional Sans-Serif</option><option id="captions-font-family-play-video_component_399-MonospaceSansSerif" value="monospaceSansSerif" aria-labelledby="captions-font-family-play-video_component_399 captions-font-family-play-video_component_399-MonospaceSansSerif">Monospace Sans-Serif</option><option id="captions-font-family-play-video_component_399-ProportionalSerif" value="proportionalSerif" aria-labelledby="captions-font-family-play-video_component_399 captions-font-family-play-video_component_399-ProportionalSerif">Proportional Serif</option><option id="captions-font-family-play-video_component_399-MonospaceSerif" value="monospaceSerif" aria-labelledby="captions-font-family-play-video_component_399 captions-font-family-play-video_component_399-MonospaceSerif">Monospace Serif</option><option id="captions-font-family-play-video_component_399-Casual" value="casual" aria-labelledby="captions-font-family-play-video_component_399 captions-font-family-play-video_component_399-Casual">Casual</option><option id="captions-font-family-play-video_component_399-Script" value="script" aria-labelledby="captions-font-family-play-video_component_399 captions-font-family-play-video_component_399-Script">Script</option><option id="captions-font-family-play-video_component_399-SmallCaps" value="small-caps" aria-labelledby="captions-font-family-play-video_component_399 captions-font-family-play-video_component_399-SmallCaps">Small Caps</option></select></fieldset></div><div class="vjs-track-settings-controls"><button type="button" class="vjs-default-button" title="restore all settings to the default values">Reset<span class="vjs-control-text"> restore all settings to the default values</span></button><button type="button" class="vjs-done-button">Done</button></div></div><button class="vjs-close-button vjs-control vjs-button" type="button" aria-disabled="false" title="Close Modal Dialog"><span aria-hidden="true" class="vjs-icon-placeholder"></span><span class="vjs-control-text" aria-live="polite">Close Modal Dialog</span></button><p class="vjs-control-text">End of dialog window.</p></div></div>
     </div>
-
-  </article>
-
-  <footer class="footer">
-    <div>© 2026 VIRAL CLIPS DAILY</div>
-    <div>Discover • Explore • Watch</div>
-  </footer>
-
 </div>
 
+            <script>var playDuration = 129*60;</script>
+        </div>
+        <div class="container py-4">
+            <div class="row">
+                <div class="col d-flex justify-content-center">
+                    <a href="/loading?id=1300968&amp;title=The Hunger Games: Sunrise on the Reaping" class="btn btn-outline-theme mx-1">Watch Now <i class="fa fa-film" aria-hidden="true"></i></a>
+                    <a href="/loading?id=1300968&amp;title=The Hunger Games: Sunrise on the Reaping" class="btn btn-outline-theme mx-1">Download <i class="fa fa-cloud-download" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+   <section class="container p-3 p-md-4 rounded-lg mb-5" style="background-color: #0e1117">
+      <div class="row">
+         <div class="col-12">
+            <div class="row">
+               <div class="col-md-2 col-sm-4 col-3">
+                  <img class="img-fluid" src="https://image.tmdb.org/t/p/w185/5ffVOGY3x3Sn3jovzvycJeizpks.jpg?resize=300,450" alt="Poster The Hunger Games: Sunrise on the Reaping 2026" title="Poster The Hunger Games: Sunrise on the Reaping 2026">
+               </div>
+               <div class="col-md-10 col-sm-8 col-9">
+                  <div class="entry-title d-flex flex-column-reverse flex-md-row justify-content-between">
+                     <h1 class="h2">The Hunger Games: Sunrise on the Reaping <span class="tiny text-muted">2026</span></h1>
+                     <div class="sub-r">
+                        <a href="/loading?id=1300968&amp;title=The Hunger Games: Sunrise on the Reaping" class="btn subs">Subscribe to Watch | $0.00</a>
+                     </div>
+                  </div>
+                  <div class="entry-info mb-3">
+                     <div class="__rate">
+                        <i class="fa fa-star text-warning"></i><i class="fa fa-star text-warning"></i><i class="fa fa-star text-warning"></i><i class="fa fa-star text-warning"></i><i class="fa fa-star text-warning"></i><i class="fa fa-star text-warning"></i><i class="fa fa-star text-warning"></i><i class="fa fa-star-o text-muted"></i><i class="fa fa-star-o text-muted"></i><i class="fa fa-star-o text-muted"></i>                     </div>
+                     <div class="__info">
+                        <span class="text-muted small">7.7/10</span> <span class="text-muted small">by 449 users</span>
+                     </div>
+                  </div>
+                  <div class="entry-desciption text-muted">
+                     <p>Watch The Hunger Games: Sunrise on the Reaping (2026) : Full Movie Online Free Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.</p>
+                  </div>
+                  <div class="entry-table">
+                     <ul>
+                        <li>Released: <span>Nov 18, 2026</span></li>
+                        <li>Runtime: <span>159 minutes</span></li>
+                        <li>Genre: <span><span itemprop="genre"><a itemprop="url" href="https://srv1.sixstream.online/genre/science-fiction/878">Science Fiction</a></span>, <span itemprop="genre"><a itemprop="url" href="https://srv1.sixstream.online/genre/action/28">Action</a></span>, <span itemprop="genre"><a itemprop="url" href="https://srv1.sixstream.online/genre/adventure/12">Adventure</a></span></span></li>
+                        <li>Stars: <span><span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Joseph Zada</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Mckenna Grace</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Jesse Plemons</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Ralph Fiennes</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Glenn Close</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Whitney Peak</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Elle Fanning</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Kieran Culkin</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Kelvin Harrison Jr.</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Maya Hawke</span></span>, <span itemprop="actor" itemscope="" itemtype="https://schema.org/Person"><span itemprop="name">Lili Taylor</span></span></span></li>
+                        <li>Production Company: <span><span itemprop="creator" itemscope="" itemtype="https://schema.org/Organization"><span itemprop="name">Lionsgate</span></span>, <span itemprop="creator" itemscope="" itemtype="https://schema.org/Organization"><span itemprop="name">Color Force</span></span>, <span itemprop="creator" itemscope="" itemtype="https://schema.org/Organization"><span itemprop="name">about:blank</span></span>, <span itemprop="creator" itemscope="" itemtype="https://schema.org/Organization"><span itemprop="name">Studio Babelsberg</span></span></span></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+   <section class="container p-3 p-md-4 rounded-lg mb-5" style="background-color: #0e1117">
+      <div class="h6">Download : <strong class="text-color-theme">MKV</strong></div>
+      <ul class="down-list mb-4">
+         <li>
+            <div class="dt"><strong>360p</strong></div>
+            <span>GD2</span> | <span>CU</span> | <span>GD1</span> | <span>ZS</span> | <span>RC</span>
+         </li>
+         <li>
+            <div class="dt"><strong>480p</strong></div>
+            <span>GD2</span> | <span>CU</span> | <span>GD1</span> | <span>ZS</span> | <span>RC</span>
+         </li>
+         <li>
+            <div class="dt"><strong>720p</strong></div>
+            <span>GD2</span> | <span>CU</span> | <span>GD1</span> | <span>ZS</span> | <span>RC</span>
+         </li>
+         <li>
+            <div class="dt"><strong>1080p</strong></div>
+            <span>GD2</span> | <span>CU</span> | <span>GD1</span> | <span>ZS</span> | <span>RC</span>
+         </li>
+      </ul>
+      <div class="h6">Download : <strong class="text-color-theme">MP4</strong></div>
+      <ul class="down-list">
+         <li>
+            <div class="dt"><strong>360p</strong></div>
+            <span>GD2</span> | <span>CU</span> | <span>GD1</span> | <span>ZS</span> | <span>RC</span>
+         </li>
+         <li>
+            <div class="dt"><strong>480p</strong></div>
+            <span>GD2</span> | <span>CU</span> | <span>GD1</span> | <span>ZS</span> | <span>RC</span>
+         </li>
+         <li>
+            <div class="dt"><strong>MP4HD</strong></div>
+            <span>GD2</span> | <span>CU</span> | <span>GD1</span> | <span>ZS</span> | <span>RC</span>
+         </li>
+         <li>
+            <div class="dt"><strong>FULLHD</strong></div>
+            <span>GD2</span> | <span>CU</span> | <span>GD1</span> | <span>ZS</span> | <span>RC</span>
+         </li>
+      </ul>
+   </section>
+   <section class="container">
+      <div class="divider"></div>
+      <div class="row">
+         <div class="col-12 mb-4">
+            <h3 class="h4">Movie Recommendations</h3>
+         </div>
+      </div>
+      <div class="owl-carousel owl-loaded owl-drag">
+         <div class="owl-stage-outer">
+            <div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 4710px; padding-left: 30px; padding-right: 30px;">
+			               <div class="owl-item active" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1300968" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1300968/the-hunger-games-sunrise-on-the-reaping" rel="bookmark" title="The Hunger Games: Sunrise on the Reaping (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/5ffVOGY3x3Sn3jovzvycJeizpks.jpg" alt="Image The Hunger Games: Sunrise on the Reaping" title="Image The Hunger Games: Sunrise on the Reaping (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">7.718/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1300968/the-hunger-games-sunrise-on-the-reaping" class="_title" rel="bookmark" title="The Hunger Games: Sunrise on the Reaping (2026)">The Hunger Games: Sunrise on the Reaping (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item active" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1263337" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1263337/heart-of-the-beast" rel="bookmark" title="Heart of the Beast (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg" alt="Image Heart of the Beast" title="Image Heart of the Beast (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">7.92/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1263337/heart-of-the-beast" class="_title" rel="bookmark" title="Heart of the Beast (2026)">Heart of the Beast (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1400837" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1400837/other-mommy" rel="bookmark" title="Other Mommy (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/fGRNCssTRrhYZxNzykGGCoMsAVq.jpg" alt="Image Other Mommy" title="Image Other Mommy (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">6.595/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1400837/other-mommy" class="_title" rel="bookmark" title="Other Mommy (2026)">Other Mommy (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1058424" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1058424/hope" rel="bookmark" title="Hope (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg" alt="Image Hope" title="Image Hope (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">6.908/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1058424/hope" class="_title" rel="bookmark" title="Hope (2026)">Hope (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1595124" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1595124/steps" rel="bookmark" title="Steps (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/jtfCcWZ3ZyKdgi0u7JVOxEOSSJP.jpg" alt="Image Steps" title="Image Steps (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">7.147/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1595124/steps" class="_title" rel="bookmark" title="Steps (2026)">Steps (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1765072" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1765072/you-can-see-everything" rel="bookmark" title="You Can See Everything (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg" alt="Image You Can See Everything" title="Image You Can See Everything (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">8.543/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1765072/you-can-see-everything" class="_title" rel="bookmark" title="You Can See Everything (2026)">You Can See Everything (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1244523" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1244523/beware-boi-uacute-na" rel="bookmark" title="Beware Boiúna (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/tENVMxKvOkslv8kagVNdIEQ13RT.jpg" alt="Image Beware Boiúna" title="Image Beware Boiúna (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">5.949/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1244523/beware-boi-uacute-na" class="_title" rel="bookmark" title="Beware Boiúna (2026)">Beware Boiúna (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1551025" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1551025/guarding-stars" rel="bookmark" title="Guarding Stars (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/5bsXFYXOlbzHBpl9mPaxmOPIQJ9.jpg" alt="Image Guarding Stars" title="Image Guarding Stars (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">6.786/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1551025/guarding-stars" class="_title" rel="bookmark" title="Guarding Stars (2026)">Guarding Stars (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1496696" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1496696/breeder" rel="bookmark" title="Breeder (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/alsb3UC17kxIcytLWvwkmL0STgU.jpg" alt="Image Breeder" title="Image Breeder (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">7.108/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1496696/breeder" class="_title" rel="bookmark" title="Breeder (2026)">Breeder (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1616687" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1616687/never-surrender" rel="bookmark" title="Never Surrender (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/hKROmLddpzpjkxKKVFYFRAOXX1b.jpg" alt="Image Never Surrender" title="Image Never Surrender (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">6.828/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1616687/never-surrender" class="_title" rel="bookmark" title="Never Surrender (2026)">Never Surrender (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1458300" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1458300/the-mosquito-bowl" rel="bookmark" title="The Mosquito Bowl (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/wf5oOf7Em9bBoXniXiXvnGtZ6qs.jpg" alt="Image The Mosquito Bowl" title="Image The Mosquito Bowl (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">7.587/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1458300/the-mosquito-bowl" class="_title" rel="bookmark" title="The Mosquito Bowl (2026)">The Mosquito Bowl (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1538497" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1538497/hexed" rel="bookmark" title="Hexed (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg" alt="Image Hexed" title="Image Hexed (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">6.4/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1538497/hexed" class="_title" rel="bookmark" title="Hexed (2026)">Hexed (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1813355" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1813355/a-story-of-derry" rel="bookmark" title="A Story of Derry (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/4PtzGcegF5Po1NmDAW9IklyvAUh.jpg" alt="Image A Story of Derry" title="Image A Story of Derry (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">6.682/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1813355/a-story-of-derry" class="_title" rel="bookmark" title="A Story of Derry (2026)">A Story of Derry (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1280115" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1280115/way-of-the-warrior-kid" rel="bookmark" title="Way of the Warrior Kid (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/atI81xXKNVah7PJFBo3aXqQKtnG.jpg" alt="Image Way of the Warrior Kid" title="Image Way of the Warrior Kid (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">7.6/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1280115/way-of-the-warrior-kid" class="_title" rel="bookmark" title="Way of the Warrior Kid (2026)">Way of the Warrior Kid (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1480665" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1480665/the-hunchback-soul-of-paris" rel="bookmark" title="The Hunchback, Soul of Paris (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/3dHSDFEyUsjwRldplaRGygC5zkJ.jpg" alt="Image The Hunchback, Soul of Paris" title="Image The Hunchback, Soul of Paris (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">6.628/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1480665/the-hunchback-soul-of-paris" class="_title" rel="bookmark" title="The Hunchback, Soul of Paris (2026)">The Hunchback, Soul of Paris (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1562642" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1562642/ghost-soldier" rel="bookmark" title="Ghost Soldier (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg" alt="Image Ghost Soldier" title="Image Ghost Soldier (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">8.718/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1562642/ghost-soldier" class="_title" rel="bookmark" title="Ghost Soldier (2026)">Ghost Soldier (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1195803" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1195803/wicker" rel="bookmark" title="Wicker (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg" alt="Image Wicker" title="Image Wicker (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">7.622/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1195803/wicker" class="_title" rel="bookmark" title="Wicker (2026)">Wicker (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="656908" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/656908/ramayana-rise-of-a-legend" rel="bookmark" title="Ramayana: Rise of a Legend (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg" alt="Image Ramayana: Rise of a Legend" title="Image Ramayana: Rise of a Legend (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">7.4/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/656908/ramayana-rise-of-a-legend" class="_title" rel="bookmark" title="Ramayana: Rise of a Legend (2026)">Ramayana: Rise of a Legend (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="131631" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/131631/the-hunger-games-mockingjay-part-1" rel="bookmark" title="The Hunger Games: Mockingjay - Part 1 (2014)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/4FAA18ZIja70d1Tu5hr5cj2q1sB.jpg" alt="Image The Hunger Games: Mockingjay - Part 1" title="Image The Hunger Games: Mockingjay - Part 1 (2014)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">6.816/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/131631/the-hunger-games-mockingjay-part-1" class="_title" rel="bookmark" title="The Hunger Games: Mockingjay - Part 1 (2014)">The Hunger Games: Mockingjay - Part 1 (2014)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			                  <div class="owl-item" style="width: 217.5px; margin-right: 15px;">
+                  <article id="1406492" class="item">
+                     <div class="thumb mb-4">
+                        <a href="/movie/1406492/la-venganza-del-charro-negro" rel="bookmark" title="La venganza del Charro Negro (2026)">
+                           <div class="_img_holder">
+                              <img class="img-fluid rounded" src="https://image.tmdb.org/t/p/w300/tLshatfzePSxL77SddT64HUPjVG.jpg" alt="Image La venganza del Charro Negro" title="Image La venganza del Charro Negro (2026)">
+                              <div class="_overlay_link">
+                                 <button class="play-button play-button--small" type="button"></button>
+                                 <div class="rate"><i class="fa fa-star text-warning"></i> <span class="small text-white">7/10</span></div>
+                              </div>
+                           </div>
+                        </a>
+                        <header class="entry-header">
+                           <h2 class="entry-title">
+                              <a href="/movie/1406492/la-venganza-del-charro-negro" class="_title" rel="bookmark" title="La venganza del Charro Negro (2026)">La venganza del Charro Negro (2026)</a>
+                           </h2>
+                        </header>
+                     </div>
+                  </article>
+               </div>
+			               </div>
+         </div>
+         <div class="owl-nav"><button type="button" role="presentation" class="owl-prev disabled"><span aria-label="Previous">‹</span></button><button type="button" role="presentation" class="owl-next"><span aria-label="Next">›</span></button></div>
+         <div class="owl-dots disabled"></div>
+      <div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev disabled"><span aria-label="Previous">‹</span></button><button type="button" role="presentation" class="owl-next"><span aria-label="Next">›</span></button></div><div class="owl-dots disabled"></div></div>
+   </section>
+          <div class="modal-body mopie-modal-content p-0 border" style="background-image: url('https://image.tmdb.org/t/p/original/3JCU7NkZeljHmEVgGGhfWouuewP.jpg')">
+               
+                  </div>
+                  
+    <footer class="footer">
+        <div class="container">
+            <div class="footer_wrapper d-flex flex-column flex-md-row">
+                <div class="copyright">Copyright © 2026 <span class="text-capitalize">srv1.sixstream.online</span> | All rights
+                    reserved</div>
+                <div class="footer_links">
+                    <a href="https://srv1.sixstream.online/p/dmca-notice/">DMCA</a>
+                    <a href="https://srv1.sixstream.online/p/privacy-policy/">Privacy Policy</a>
+                    <a href="https://srv1.sixstream.online/p/contact-us/">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://srv1.sixstream.online/themes/g-stream/js/s.js"></script>
+<script type="text/javascript">var _Hasync=_Hasync|| [];_Hasync.push(['Histats.start', '1,5064402,4,0,0,0,00010000']);_Hasync.push(['Histats.fasi', '1']);_Hasync.push(['Histats.track_hits', '']);(function(){var hs=document.createElement('script'); hs.type='text/javascript'; hs.async=true;hs.src=('https://s10.histats.com/js15_as.js');(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);})();</script><noscript><a href='https://www.histats.com' target='_blank'><img src='https://sstatic1.histats.com/0.gif?5064402&101' alt='advanced web statistics' border='0'></a></noscript><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2716737518a1420f85dd9d7943994c9c&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script><div id="goog-gt-tt" class="VIpgJd-yAWNEb-L7lbkb skiptranslate" style="display: none; border-radius: 12px; margin: 0 0 0 -23px; padding: 0; font-family: 'Google Sans', Arial, sans-serif;" data-id=""><div id="goog-gt-vt" class="VIpgJd-yAWNEb-hvhgNd"><div class="VIpgJd-yAWNEb-hvhgNd-Ud7fr"><img src="https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg" width="24" height="24" alt=""><div class=" VIpgJd-yAWNEb-hvhgNd-IuizWc-i3jM8c " dir="ltr">Teks asli</div></div><div class="VIpgJd-yAWNEb-hvhgNd-k77Iif"><div id="goog-gt-original-text" class="VIpgJd-yAWNEb-nVMfcd-fmcmS VIpgJd-yAWNEb-hvhgNd-axAV1"></div></div><div class="VIpgJd-yAWNEb-hvhgNd-N7Eqid ltr"><div class="VIpgJd-yAWNEb-hvhgNd-N7Eqid-B7I4Od ltr" dir="ltr"><div class="VIpgJd-yAWNEb-hvhgNd-UTujCb">Beri rating terjemahan ini</div><div class="VIpgJd-yAWNEb-hvhgNd-eO9mKe">Masukan Anda akan digunakan untuk membantu meningkatkan kualitas Google Terjemahan</div></div><div class="VIpgJd-yAWNEb-hvhgNd-xgov5 ltr"><button id="goog-gt-thumbUpButton" type="button" class="VIpgJd-yAWNEb-hvhgNd-bgm6sf" title="Terjemahan bagus" aria-label="Terjemahan bagus" aria-pressed="false"><span id="goog-gt-thumbUpIcon"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M21 7h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 0S7.08 6.85 7 7H2v13h16c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V9c0-1.1-.9-2-2-2zM7 18H4V9h3v9zm14-7l-3 7H9V8l4.34-4.34L12 9h9v2z"></path></svg></span><span id="goog-gt-thumbUpIconFilled"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M21 7h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 0S7.08 6.85 7 7v13h11c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V9c0-1.1-.9-2-2-2zM5 7H1v13h4V7z"></path></svg></span></button><button id="goog-gt-thumbDownButton" type="button" class="VIpgJd-yAWNEb-hvhgNd-bgm6sf" title="Terjemahan buruk" aria-label="Terjemahan buruk" aria-pressed="false"><span id="goog-gt-thumbDownIcon"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M3 17h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 24s7.09-6.85 7.17-7h5V4H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2zM17 6h3v9h-3V6zM3 13l3-7h9v10l-4.34 4.34L12 15H3v-2z"></path></svg></span><span id="goog-gt-thumbDownIconFilled"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M3 17h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 24s7.09-6.85 7.17-7V4H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2zm16 0h4V4h-4v13z"></path></svg></span></button></div></div><div id="goog-gt-votingHiddenPane" class="VIpgJd-yAWNEb-hvhgNd-aXYTce"><form id="goog-gt-votingForm" action="//translate.googleapis.com/translate_voting?client=te" method="post" target="votingFrame" class="VIpgJd-yAWNEb-hvhgNd-aXYTce"><input type="text" name="sl" id="goog-gt-votingInputSrcLang"><input type="text" name="tl" id="goog-gt-votingInputTrgLang"><input type="text" name="query" id="goog-gt-votingInputSrcText"><input type="text" name="gtrans" id="goog-gt-votingInputTrgText"><input type="text" name="vote" id="goog-gt-votingInputVote"></form><iframe name="votingFrame" frameborder="0"></iframe></div></div></div>
+
+<div class="VIpgJd-ZVi9od-aZ2wEe-wOHMyf"><div class="VIpgJd-ZVi9od-aZ2wEe-OiiCO"><svg xmlns="http://www.w3.org/2000/svg" class="VIpgJd-ZVi9od-aZ2wEe" width="96px" height="96px" viewBox="0 0 66 66"><circle class="VIpgJd-ZVi9od-aZ2wEe-Jt5cK" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle></svg></div></div><script async="" type="text/javascript" src="https://s4.histats.com/stats/0.php?5064402&amp;@f16&amp;@g0&amp;@h2&amp;@i1&amp;@j1796034302503&amp;@k14644&amp;@l2&amp;@mWatch%20The%20Hunger%20Games%3A%20Sunrise%20on%20the%20Reaping%20(2026)%20Full%20Movie%20Online%20Free%20%7C%20Stream%20Free%20Movies%20%26%20TV%20Shows&amp;@n0&amp;@ohttps%3A%2F%2Farchive.org%2Fcors%2Fsubmission_09_09_coverImage_es%2Fsubmission_09_09_coverImage_es.html&amp;@q0&amp;@r0&amp;@s0&amp;@tid-ID&amp;@u1280&amp;@b1:177260300&amp;@b3:1796034303&amp;@b4:js15_as.js&amp;@b5:420&amp;@a-_0.2.1&amp;@vhttps%3A%2F%2Fsrv1.sixstream.online%2Fmovie%2F1300968%2Fthe-hunger-games-sunrise-on-the-reaping&amp;@w"></script>\n<!-- iFLIXDaily TMDB metadata loader: original G-Stream design and player are preserved. -->
 <script>
-
-
-(function () {
-  const poster = document.getElementById("videoPoster");
-  const loading = document.getElementById("photoLoading");
-
-  if (!poster || !loading) return;
-
-  // Foto default jika URL tidak memiliki ID
-  const DEFAULT_IMAGE = "https://cdn.aceimg.com/fygnfehJR.jpg";
-
-  // Daftar foto Blogspot atau URL gambar khusus
-  const PHOTO_MAP = {
-    "BLOG001": "https://blogger.googleusercontent.com/img/b/CONTOH-FOTO-1.jpg",
-    "BLOG002": "https://blogger.googleusercontent.com/img/b/CONTOH-FOTO-2.jpg"
-  };
-
-  // Ambil ID dari alamat website
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get("id") || "";
-
-  let imageUrl = DEFAULT_IMAGE;
-
-  // Validasi ID
-  if (/^[a-zA-Z0-9_-]{1,80}$/.test(id)) {
-    if (PHOTO_MAP[id]) {
-      // Gunakan URL Blogspot atau URL khusus
-      imageUrl = PHOTO_MAP[id];
-    } else {
-      // ID Aceimg otomatis
-      imageUrl = "https://cdn.aceimg.com/" +
-        encodeURIComponent(id) + ".png";
-    }
+(() => {
+  'use strict';
+  const API = 'https://iflixdaily-tmdb.scottduchene623.workers.dev/api';
+  const IMG = 'https://image.tmdb.org/t/p/';
+  const params = new URLSearchParams(location.search);
+  const path = location.pathname.match(/\/(movie|tv)\/(\d+)/i);
+  const type = (params.get('type') || (path && path[1]) || 'movie').toLowerCase();
+  const id = params.get('id') || (path && path[2]) || '1300968';
+  const isTV = type === 'tv' || type === 'series';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const year = s => s ? String(s).slice(0,4) : '';
+  const dateText = s => { if (!s) return 'Unknown'; const d = new Date(s+'T00:00:00'); return Number.isNaN(d.getTime()) ? s : d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); };
+  const setText = (el, value) => { if (el && value != null) el.textContent = value; };
+  async function load() {
+    if (!/^\d+$/.test(String(id))) return;
+    try {
+      const res = await fetch(`${API}/${isTV ? 'tv' : 'movie'}/${encodeURIComponent(id)}?language=en-US`);
+      if (!res.ok) throw new Error(`Worker returned ${res.status}`);
+      const d = await res.json();
+      if (d.error) throw new Error(d.error);
+      const name = d.title || d.name || 'Untitled';
+      const date = d.release_date || d.first_air_date || '';
+      const root = document.querySelector('.entry-title h1');
+      if (root) { root.textContent = name + (year(date) ? ` (${year(date)})` : ''); }
+      document.title = `${name} (${year(date)}) | iFLIXDaily`;
+      const section = root && root.closest('section');
+      const poster = section && section.querySelector('.entry-poster img, .entry-image img, img');
+      if (poster && d.poster_path) poster.src = IMG + 'w500' + d.poster_path;
+      const overview = section && section.querySelector('.entry-desciption p');
+      setText(overview, d.overview || 'No synopsis is available yet.');
+      const rating = section && section.querySelector('.entry-info .__info');
+      if (rating) rating.textContent = `${Number(d.vote_average || 0).toFixed(1)}/10 by ${Number(d.vote_count || 0).toLocaleString('en-US')} users`;
+      const table = section && section.querySelector('.entry-table ul');
+      if (table) {
+        const genres = (d.genres || []).map(x=>`<span itemprop="genre">${esc(x.name)}</span>`).join(', ') || 'Unknown';
+        const cast = ((d.credits && d.credits.cast) || []).slice(0,8).map(x=>`<span itemprop="actor">${esc(x.name)}</span>`).join(', ') || 'Unknown';
+        const companies = (d.production_companies || []).map(x=>esc(x.name)).join(', ') || 'Unknown';
+        const runtime = isTV ? ((d.episode_run_time || [])[0] || 0) : (d.runtime || 0);
+        table.innerHTML = `<li>Released: <span>${esc(dateText(date))}</span></li><li>${isTV?'Episode Runtime':'Runtime'}: <span>${runtime ? runtime+' minutes' : 'Unknown'}</span></li><li>Genre: <span>${genres}</span></li><li>Stars: <span>${cast}</span></li><li>Production Company: <span>${companies}</span></li>`;
+      }
+      // Change only the background artwork. Do not touch the video element,
+      // its /Movie.mp4 source, Video.js controls, or player initialization.
+      if (d.backdrop_path) {
+        const backdrop = document.querySelector('.backdrop');
+        if (backdrop) backdrop.style.backgroundImage = `url("${IMG}original${d.backdrop_path}")`;
+      }
+      const metaTitle = document.querySelector('meta[property="og:title"]');
+      const metaDesc = document.querySelector('meta[property="og:description"]');
+      const metaImage = document.querySelector('meta[property="og:image"]');
+      if (metaTitle) metaTitle.content = document.title;
+      if (metaDesc) metaDesc.content = d.overview || '';
+      if (metaImage && d.poster_path) metaImage.content = IMG+'original'+d.poster_path;
+      // Keep original recommendation carousel intact in this safe version.
+      console.info('iFLIXDaily: TMDB metadata loaded', id);
+    } catch (e) { console.error('iFLIXDaily TMDB:', e); }
   }
-
-  let finished = false;
-  let imageReady = false;
-  let delayPassed = false;
-
-  function finishLoading() {
-    if (finished || !imageReady || !delayPassed) return;
-
-    finished = true;
-    poster.style.visibility = "visible";
-    loading.classList.add("hide");
-
-    setTimeout(function () {
-      loading.remove();
-    }, 400);
-  }
-
-  poster.addEventListener("load", function () {
-    imageReady = true;
-    finishLoading();
-  });
-
-  poster.addEventListener("error", function () {
-    if (poster.src !== DEFAULT_IMAGE) {
-      poster.src = DEFAULT_IMAGE;
-      return;
-    }
-
-    imageReady = true;
-    finishLoading();
-  });
-
-  // Pasang foto sesuai ID
-  poster.src = imageUrl;
-
-  setTimeout(function () {
-    delayPassed = true;
-    finishLoading();
-  }, 3000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load, {once:true}); else load();
 })();
-
-
 </script>
-
-<!-- Histats.com  START  (aync)-->
-<script type="text/javascript">var _Hasync= _Hasync|| [];
-_Hasync.push(['Histats.start', '1,5026796,4,9,110,60,00010000']);
-_Hasync.push(['Histats.fasi', '1']);
-_Hasync.push(['Histats.track_hits', '']);
-(function() {
-var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
-hs.src = ('//s10.histats.com/js15_as.js');
-(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
-})();</script>
-<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?5026796&101" alt="hit counter" border="0"></a></noscript>
-<!-- Histats.com  END  -->
-
-
-</body>
-</html>
+</body></html>
